@@ -1,0 +1,105 @@
+<div class="card bg-light mb-3">
+  <div class="card-header">{{ titulo }}</div>
+  <div class="card-body">
+
+    <input type="text"
+       class="form-control mb-3"
+       style="max-width: 350px;"
+       placeholder="Buscar por nombre o apellido..."
+       (keyup)="buscar($event.target.value)">
+
+    <button class="btn btn-primary my-2" routerLink="/alumnos/form">
+      Crear
+    </button>
+    @if (lista.length ==0) {
+    <div class="alert alert-info">No hay alumnos en el Sistema</div>
+    } @if (lista.length > 0) {
+    <table class="table table-hover table-striped">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Foto</th>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Email</th>
+          <th>Creado en</th>
+          <th>Exámenes</th>
+          <th>Editar</th>
+          <th>Eliminar</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (a of lista; track a.id) {
+        <tr>
+          <td>{{ a.id }}</td>
+          <td>
+            @if (a.fotoHashCode) {
+            <img
+              [src]="
+                'http://localhost:8091/api/alumnos/uploads/img/' +
+                a.id +
+                '?t=' +
+                a.fotoHashCode
+              "
+              class="img-thumbnail rounded"
+              width="64"
+              height="64"
+              style="object-fit: cover; cursor: pointer"
+              alt="Foto de {{ a.nombre }}"
+            />
+            } @else {
+            <img
+              src="/images/no-usuario.jpg"
+              class="img-thumbnail rounded"
+              width="64"
+              height="64"
+              style="object-fit: cover; opacity: 0.7"
+              alt="Sin foto"
+            />
+            }
+          </td>
+
+          <td>{{ a.nombre }}</td>
+          <td>{{ a.apellido }}</td>
+          <td>{{ a.email }}</td>
+          <td>{{ a.createAt | date : "yyyy/MM/dd" }}</td>
+
+          <td>
+            <button
+              class="btn btn-primary btn-sm"
+              [routerLink]="['/alumnos/responder-examen', a.id]"
+            >
+              Responder
+            </button>
+          </td>
+
+          <td>
+            <button
+              class="btn btn-secondary btn-sm"
+              [routerLink]="['/alumnos/form', a.id]"
+            >
+              Editar
+            </button>
+          </td>
+          <td>
+            <button class="btn btn-danger btn-sm" (click)="eliminar(a)">
+              Eliminar
+            </button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+    }
+    <mat-paginator
+      [length]="totalRegistros"
+      [pageSize]="totalPorPagina"
+      [pageIndex]="paginaActual"
+      [pageSizeOptions]="pageSizeOptions"
+      (page)="paginar($event)"
+      showFirstLastButtons
+      class="float-left x-2"
+    >
+    </mat-paginator>
+  </div>
+</div>

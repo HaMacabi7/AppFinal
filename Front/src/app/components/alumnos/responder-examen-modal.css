@@ -1,0 +1,68 @@
+.modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  color: #1f2937;
+  margin: 0;
+}
+
+.modal-subtitle {
+  font-size: 15px;
+  margin-bottom: 16px;
+  color: #4b5563;
+  text-align: center;
+}
+
+.modal-content {
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 0 6px;
+}
+
+.modal-panel {
+  margin-bottom: 12px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.modal-panel:hover {
+  background: #f8fafc;
+}
+
+.modal-textarea {
+  width: 100%;
+}
+
+textarea[matInput] {
+  min-height: 85px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  resize: vertical;
+}
+
+/* Botones */
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 6px;
+}
+
+.cancel-btn {
+  font-weight: 600;
+  color: #9ca3af;
+}
+
+.send-btn {
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 6px 22px;
+}
+
+/* SCROLL elegante */
+.modal-content::-webkit-scrollbar {
+  width: 6px;
+}
+.modal-content::-webkit-scrollbar-thumb {
+  background-color: rgba(156, 163, 175, 0.5);
+  border-radius: 4px;
+}

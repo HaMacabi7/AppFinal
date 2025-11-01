@@ -1,0 +1,18 @@
+<h1 mat-dialog-title class="modal-title">Curso {{ curso.nombre }}</h1>
+<div mat-dialog-content class="modal-content">
+  <p>Examen {{ examen.nombre }}</p>
+
+  @for (respuesta of respuestas; track respuesta.id) {
+
+  <mat-expansion-panel class="modal-panel">
+    <mat-expansion-panel-header>
+      <mat-panel-title> {{ respuesta.pregunta?.texto }} </mat-panel-title>
+      <mat-panel-description> </mat-panel-description>
+    </mat-expansion-panel-header>
+    <p>{{ respuesta.texto }}</p>
+  </mat-expansion-panel>
+  }
+</div>
+<div mat-dialog-actions class="modal-actions">
+  <button mat-button class="cancel-btn" (click)="cerrar()">Cerrar</button>
+</div>

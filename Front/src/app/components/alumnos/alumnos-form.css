@@ -1,0 +1,50 @@
+
+.file-uploader .input-group-text {
+  background: linear-gradient(90deg, #0d6efd, #4dabf7);
+  border: none;
+  transition: transform .15s ease, filter .2s ease;
+  cursor: pointer;
+  padding-inline: 1rem;
+  border-top-left-radius: .6rem;
+  border-bottom-left-radius: .6rem;
+}
+.file-uploader .input-group-text:hover {
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+}
+
+.file-uploader .form-control {
+  padding: .65rem .75rem;
+  background-color: #fff;
+  border-top-right-radius: .6rem;
+  border-bottom-right-radius: .6rem;
+}
+.file-uploader .form-control:focus {
+  box-shadow: 0 0 0 .2rem rgba(13,110,253,.2);
+}
+
+
+.file-uploader input[type="file"]::file-selector-button {
+  border: none;
+  background: transparent;
+  color: #6c757d;
+  font-weight: 500;
+  margin-right: .5rem;
+  cursor: pointer;
+}
+.file-uploader input[type="file"]:hover::file-selector-button {
+  color: #0d6efd;
+}
+
+
+.file-uploader input[type="file"]::-webkit-file-upload-button {
+  border: none;
+  background: transparent;
+  color: #6c757d;
+  font-weight: 500;
+  margin-right: .5rem;
+  cursor: pointer;
+}
+.file-uploader input[type="file"]:hover::-webkit-file-upload-button {
+  color: #0d6efd;
+}

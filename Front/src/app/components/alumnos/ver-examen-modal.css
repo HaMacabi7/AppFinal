@@ -1,0 +1,76 @@
+/* Título */
+.modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  color: #1f2937;
+  margin: 0;
+}
+
+/* Subtítulo (el <p> que ya tienes) */
+.modal-content > p:first-of-type {
+  font-size: 14px;
+  color: #4b5563;
+  text-align: center;
+  margin: 8px 0 14px;
+}
+
+/* Contenedor scrollable */
+.modal-content {
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 0 6px;
+}
+
+/* Panel de cada respuesta */
+.modal-panel {
+  margin-bottom: 12px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.modal-panel:hover {
+  background: #f8fafc;
+}
+
+/* Texto de la respuesta dentro del panel */
+.modal-panel p {
+  background: #f9fafb;
+  border: 1px solid #eef2f7;
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: #111827;
+  line-height: 1.45;
+  margin: 10px 6px 4px;
+  white-space: pre-wrap;   /* respeta saltos de línea */
+  word-break: break-word;  /* evita overflow en textos largos */
+}
+
+/* Área de botones */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px 6px 6px;
+}
+
+/* Botón cerrar */
+.cancel-btn {
+  font-weight: 600;
+  color: #6b7280;
+  border-radius: 999px;
+  padding: 6px 18px;
+}
+
+/* Scroll elegante */
+.modal-content::-webkit-scrollbar {
+  width: 6px;
+}
+.modal-content::-webkit-scrollbar-thumb {
+  background-color: rgba(156, 163, 175, 0.5);
+  border-radius: 4px;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .modal-content { padding: 0 2px; }
+  .modal-panel p { margin: 8px 4px; }
+}

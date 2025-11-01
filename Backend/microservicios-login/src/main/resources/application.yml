@@ -1,0 +1,33 @@
+server:
+  port: 8095
+
+spring:
+  application:
+    name: microservicios-login
+  datasource:
+    url: jdbc:postgresql://localhost:5432/microservicios_login
+    username: postgres
+    password: sasa
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: false
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+# Config JWT
+security:
+  jwt:
+    secret: "a4c3f0c8443963c13fda5c02bf4d3348"
+    expiration-ms: 86400000
+
+# CORS (para Angular 4200)
+cors:
+  allowed-origins: "http://localhost:4200"

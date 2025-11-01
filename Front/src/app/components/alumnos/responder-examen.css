@@ -1,0 +1,107 @@
+
+.examenes-card {
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.examenes-header {
+  padding: 18px 22px;
+  background: linear-gradient(135deg, #f5f7ff, #eef2ff);
+  border-bottom: 1px solid #e6e8f0;
+}
+
+.examenes-header .mat-mdc-card-title {
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+
+.examenes-content {
+  padding: 16px 18px 10px;
+}
+
+
+.examenes-table {
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+
+.examenes-table .mat-mdc-header-row {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #fbfcff;
+}
+
+.examenes-table .mat-mdc-header-cell {
+  font-weight: 700;
+  color: #394254;
+  border-bottom: 1px solid #e9ecf3;
+  padding: 12px 14px;
+}
+
+
+.examenes-table .mat-mdc-cell {
+  padding: 12px 14px;
+  border-bottom: 1px solid #f2f4f8;
+  color: #1f2937;
+}
+
+
+.examenes-table .mat-mdc-row:nth-child(even) {
+  background: #fcfdff;
+}
+.examenes-table .mat-mdc-row:hover {
+  background: #f5f8ff;
+}
+
+
+.examenes-table .mat-column-id { width: 70px; text-align: center; }
+.examenes-table .mat-column-preguntas { width: 120px; text-align: center; }
+.examenes-table .mat-column-responder,
+.examenes-table .mat-column-ver { width: 140px; text-align: center; }
+
+/* Botones */
+.examenes-table .mat-mdc-stroked-button {
+  border-radius: 999px;
+  padding: 0 14px;
+  height: 34px;
+  font-weight: 600;
+}
+
+.examenes-table .mat-mdc-stroked-button[disabled] {
+  opacity: .65;
+  border-color: #e6e8f0 !important;
+}
+
+
+.examenes-table td.mat-column-preguntas {
+  font-weight: 700;
+  color: #0f172a;
+  background-image: linear-gradient(#eef2ff,#eef2ff);
+  background-repeat: no-repeat;
+  background-size: auto 24px;
+  background-position: center;
+  border-radius: 999px;
+}
+
+.examenes-paginator {
+  margin-top: 8px;
+}
+.examenes-paginator .mat-mdc-paginator-container {
+  padding: 4px 8px;
+}
+.examenes-paginator .mat-mdc-select-trigger,
+.examenes-paginator .mat-mdc-paginator-range-label {
+  font-weight: 600;
+}
+
+
+@media (max-width: 960px) {
+  .examenes-content { padding: 10px 10px 6px; }
+  .examenes-table { display: block; overflow-x: auto; }
+  .examenes-table .mat-mdc-header-cell,
+  .examenes-table .mat-mdc-cell { white-space: nowrap; }
+}

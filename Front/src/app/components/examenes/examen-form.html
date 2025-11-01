@@ -1,0 +1,110 @@
+<div class="container mt-4">
+  <div class="card shadow-lg border-0 rounded-3">
+    <div
+      class="card-header bg-primary text-white d-flex justify-content-between align-items-center"
+    >
+      <h5 class="mb-0">{{ titulo }}</h5>
+      <button class="btn btn-light btn-sm" routerLink="/examenes">
+        <i class="bi bi-arrow-left"></i> Volver
+      </button>
+    </div>
+    <div class="card-body bg-light">
+      <form>
+        <div class="mb-3">
+          <label for="nombre" class="form-label fw-semibold">Nombre</label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            class="form-control"
+            placeholder="Ingresa el nombre del curso"
+            [(ngModel)]="model.nombre"
+          />
+          @if (error && error.nombre) {
+          <div class="alert alert-danger">{{ error.nombre }}</div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="asignaturaPadre">Asignatura Padre</label>
+          <select
+            (change)="cargarHijos()"
+            [compareWith]="compararAsignatura"
+            class="form-select"
+            name="asignaturaPadre"
+            id="asignaturaPadre"
+            [(ngModel)]="model.asignaturaPadre"
+          >
+            <option [ngValue]="undefined">--- Seleccione ---</option>
+
+            @for (p of asignaturasPadre; track p.id) {
+            <option [ngValue]="p">{{ p.nombre }}</option>
+            }
+          </select>
+          @if (error && error.asignaturaPadre) {
+          <div class="alert alert-danger">{{ error.asignaturaPadre }}</div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="asignaturaHija">Asignatura Hija</label>
+          <select
+            class="form-select"
+            [compareWith]="compararAsignatura"
+            name="asignaturaHija"
+            id="asignaturaHija"
+            [(ngModel)]="model.asignaturaHija"
+          >
+            <option [ngValue]="undefined">--- Seleccione ---</option>
+
+            @for (p of asignaturasHija; track p.id) {
+            <option [ngValue]="p">{{ p.nombre }}</option>
+            }
+          </select>
+          @if (error && error.asignaturaHija) {
+          <div class="alert alert-danger">{{ error.asignaturaHija }}</div>
+          }
+        </div>
+
+        <button (click)="agregarPregunta()" class="btn btn-light btn-lg my-3">
+          Agregar Pregunta
+        </button>
+
+        @for (pre of model.preguntas; track pre.id; let i = $index) {
+        <div class="form-group">
+          <div class="row">
+            <div class="col-sm-2">
+              <label>Pregunta {{i+1}}:</label>
+            </div>
+            <div class="col-sm-6">
+              <input
+                type="text"
+                value="{{ pre.texto }}"
+                class="form-control"
+                (change)="asignarTexto(pre, $event)"
+              />
+            </div>
+            <div class="col-sm-1">
+              <button class="btn btn-danger btn-sm"
+              (click)="eliminarPregunta(pre)">
+                  X
+              </button>
+            </div>
+          </div>
+        </div>
+        }
+
+        <div class="d-flex justify-content-end">
+          <button
+            type="submit"
+            class="btn btn-success px-4"
+            (click)="model.id ? editar() : crear()"
+          >
+            <i class="bi bi-check-circle"></i>
+            {{ model.id ? "Editar" : "Crear" }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
